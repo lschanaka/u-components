@@ -84,7 +84,7 @@
           </UModal>
 
           <!-- Scrollable Modal -->
-          <UModal v-model="showScrollModal" title="Scrollable Modal" size="lg">
+          <UModal v-model="showScrollModal" title="Scrollable Modal" size="lg" scrollable>
             <div class="space-y-4">
               <p class="text-gray-600">This modal has a lot of content that will scroll when it exceeds the viewport height.</p>
               <div v-for="i in 20" :key="i" class="p-4 bg-gray-50 rounded-md">

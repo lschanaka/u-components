@@ -138,7 +138,9 @@ const overlayClasses = computed(() => {
     'fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50',
     'flex items-center justify-center p-4',
     {
-      'overflow-y-auto': props.scrollable
+      'overflow-y-auto': props.scrollable,
+      'items-start': props.scrollable,
+      'py-8': props.scrollable
     }
   )
 })
@@ -152,7 +154,7 @@ const containerClasses = computed(() => {
 const modalClasses = computed(() => {
   const baseClasses = [
     'bg-white rounded-lg shadow-elevation-24 overflow-hidden',
-    'max-h-full flex flex-col',
+    'flex flex-col',
     'transform transition-all'
   ]
   
@@ -167,7 +169,9 @@ const modalClasses = computed(() => {
   
   const conditionalClasses = {
     'w-full h-full max-w-none rounded-none': props.fullscreen,
-    'w-full': !props.fullscreen
+    'w-full': !props.fullscreen,
+    'max-h-[calc(100vh-4rem)]': props.scrollable && !props.fullscreen,
+    'max-h-full': !props.scrollable || props.fullscreen
   }
   
   const maxWidthClass = props.maxWidth ? `max-w-[${props.maxWidth}]` : sizeClasses[props.size as keyof typeof sizeClasses]
@@ -196,7 +200,8 @@ const closeButtonClasses = computed(() => {
 
 const bodyClasses = computed(() => {
   return cn('flex-1 px-6 py-4', {
-    'overflow-y-auto': props.scrollable
+    'overflow-y-auto': props.scrollable,
+    'min-h-0': props.scrollable // Allows flex child to shrink below content size
   })
 })
 
