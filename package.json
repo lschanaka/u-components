@@ -1,0 +1,75 @@
+{
+  "name": "u-vue-ui-components",
+  "version": "0.1.0",
+  "description": "A modern Vue 3 UI component library with Tailwind CSS and Vuetify-inspired design patterns",
+  "type": "module",
+  "main": "./dist/u-vue-ui.umd.js",
+  "module": "./dist/u-vue-ui.es.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc && vite build",
+    "build:lib": "vite build --mode library",
+    "build:docs": "vite build --mode docs",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "test:e2e": "playwright test",
+    "lint": "eslint . --ext .vue,.js,.jsx,.ts,.tsx --fix",
+    "lint:check": "eslint . --ext .vue,.js,.jsx,.ts,.tsx",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "type-check": "vue-tsc --noEmit",
+    "prepare": "husky install",
+    "size": "size-limit",
+    "analyze": "vite-bundle-analyzer",
+    "docs:dev": "vite --mode docs",
+    "docs:build": "vite build --mode docs",
+    "docs:preview": "vite preview --mode docs",
+    "release": "release-it",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release-packages": "changeset publish"
+  },
+  "dependencies": {
+    "vue": "^3.3.0",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "@vue/test-utils": "^2.4.0",
+    "@vue/tsconfig": "^0.5.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^8.0.0",
+    "eslint-plugin-vue": "^9.0.0",
+    "happy-dom": "^12.0.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.0.0",
+    "vite": "^6.0.0",
+    "vite-plugin-dts": "^3.6.0",
+    "vitest": "^1.0.0",
+    "vue-tsc": "^1.8.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "ui",
+    "components",
+    "tailwindcss",
+    "typescript",
+    "design-system"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Default Light Theme */
+    --u-color-primary: 14 165 233;
+    --u-color-success: 34 197 94;
+    --u-color-warning: 245 158 11;
+    --u-color-error: 239 68 68;
+    
+    /* Theme System Colors */
+    --color-primary: #0ea5e9;
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-error: #ef4444;
+    --color-background: #ffffff;
+    --color-surface: #f8fafc;
+    --color-text: #1e293b;
+    --color-text-secondary: #64748b;
+    --color-border: #e2e8f0;
+    
+    /* Theme transitions */
+    --theme-transition-duration: 0ms;
+  }
+  
+  :root.dark {
+    /* Dark Theme Colors */
+    --color-primary: #3b82f6;
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-error: #ef4444;
+    --color-background: #0f172a;
+    --color-surface: #1e293b;
+    --color-text: #f1f5f9;
+    --color-text-secondary: #94a3b8;
+    --color-border: #334155;
+  }
+  
+  * {
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+    transition-duration: var(--theme-transition-duration, 0ms);
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+  
+  /* Fix textarea outline issues */
+  textarea {
+    @apply outline-none;
+  }
+  
+  textarea:focus {
+    @apply outline-none;
+  }
+}
+
+@layer components {
+  .u-focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-white;
+  }
+  
+  .u-focus-ring-inset {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-inset;
+  }
+
+  .u-button-outline {
+    @apply border-2;
+  }
+  
+  .u-button-outline:focus-visible {
+    @apply ring-2 ring-offset-1;
+  }
+
+  /* Component documentation sections */
+  .component-section {
+    @apply bg-white rounded-lg border border-gray-200 p-6 mb-8;
+    @apply flex flex-col space-y-6;
+    @apply scroll-mt-20; /* Offset for sticky header when scrolling */
+    @apply shadow-sm; /* Subtle shadow for better depth */
+  }
+
+  .component-section:last-child {
+    @apply mb-0;
+  }
+
+  .section-title {
+    @apply text-xl font-bold text-gray-900 mb-4;
+    @apply flex items-center justify-start;
+    @apply leading-tight; /* Better line height for alignment */
+  }
+
+  /* Content alignment utilities */
+  .component-section > * {
+    @apply w-full; /* Ensure child elements take full width */
+  }
+
+  .component-section .grid {
+    @apply gap-6; /* Consistent grid gaps */
+  }
+
+  .component-section .space-y-4 > * + * {
+    @apply mt-4; /* Consistent vertical spacing */
+  }
+
+  /* Example card alignment within sections */
+  .component-section .example-card {
+    @apply w-full;
+  }
+
+  /* Dark mode support */
+  .dark .component-section {
+    @apply bg-gray-800 border-gray-700 shadow-gray-900/10;
+  }
+
+  .dark .section-title {
+    @apply text-gray-100;
+  }
+
+  /* Content wrapper for better alignment */
+  .documentation-content {
+    @apply max-w-none;
+    @apply flex flex-col;
+    @apply items-stretch; /* Ensure all children stretch to full width */
+  }
+}

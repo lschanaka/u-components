@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm run dev:*)",
+      "Bash(npx:*)",
+      "Bash(npm install:*)",
+      "Bash(curl:*)",
+      "mcp__ide__getDiagnostics",
+      "Bash(grep:*)",
+      "Read(/C:\\c\\Users\\USER\\Desktop\\test/**)",
+      "Read(/C:\\c\\Users\\USER\\Desktop\\test/**)",
+      "WebFetch(domain:localhost)",
+      "Bash(npm run build:*)",
+      "Bash(npm run type-check:*)",
+      "Bash(npm run lint)",
+      "Bash(powershell:*)",
+      "Bash(npm run typecheck:*)"
+    ],
+    "deny": [],
+    "ask": [],
+    "additionalDirectories": [
+      "C:\\c\\Users\\USER\\Desktop\\test"
+    ]
+  }
+}
